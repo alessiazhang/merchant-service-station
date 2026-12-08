@@ -865,7 +865,7 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
     <a class="nav-item" onclick="navTo('marketing', event)"><span class="nav-icon">📅</span><span>营销节点</span></a>
     <a class="nav-item" onclick="navTo('hotsale', event)"><span class="nav-icon">📈</span><span>印花趋势</span><span id="new-badge-nav-hotsale" data-nv="34" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
     <a class="nav-item" onclick="navTo('tongkuan', event)"><span class="nav-icon">🔥</span><span>爆款推荐</span><span id="new-badge-nav-tongkuan" data-nv="29" data-manual-seen="1" data-dismiss-group="tongkuan" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
-    <a class="nav-item" onclick="navTo('seller', event)"><span class="nav-icon">📚</span><span>卖家课堂</span><span id="new-badge-nav-seller" data-nv="34" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
+    <a class="nav-item" onclick="navTo('seller', event)"><span class="nav-icon">📚</span><span>卖家课堂</span><span id="new-badge-nav-seller" data-nv="35" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
     
     <a class="nav-item" onclick="navTo('news', event)"><span class="nav-icon">📰</span><span>近期资讯</span> <span id="new-badge-nav-news" data-nv="25" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
   </div>
@@ -2874,11 +2874,11 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
 
 <!-- 8.7 卖家课堂 -->
 <div class="section" id="seller">
-  <div class="section-title">卖家课堂 <span id="new-badge-seller-title" data-nv="34" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;font-size:11px;border-radius:8px;font-weight:bold;animation:newBlink 1s infinite;">NEW</span></div>
+  <div class="section-title">卖家课堂 <span id="new-badge-seller-title" data-nv="35" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;font-size:11px;border-radius:8px;font-weight:bold;animation:newBlink 1s infinite;">NEW</span></div>
 
   <div class="seller-tabs">
     <div class="seller-tab active" onclick="switchSellerTab(this,'seller-run')">店铺运营</div>
-    <div class="seller-tab" onclick="switchSellerTab(this,'seller-compliance')">店铺合规 <span id="new-badge-seller-compliance-tab" data-nv="34" style="display:inline-block;margin-left:4px;padding:1px 7px;background:#FF4444;color:#fff;font-size:10px;border-radius:8px;font-weight:700;vertical-align:middle;animation:newBlink 1s infinite">NEW</span></div>
+    <div class="seller-tab" onclick="switchSellerTab(this,'seller-compliance')">店铺合规 <span id="new-badge-seller-compliance-tab" data-nv="35" style="display:inline-block;margin-left:4px;padding:1px 7px;background:#FF4444;color:#fff;font-size:10px;border-radius:8px;font-weight:700;vertical-align:middle;animation:newBlink 1s infinite">NEW</span></div>
   </div>
 
   <!-- 店铺运营 (原卖家课堂内容) -->
@@ -2990,8 +2990,8 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
     <div class="element-title">JIT转备货率考核 <span id="new-badge-seller-jitrate" data-nv="3" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;font-size:11px;border-radius:8px;font-weight:bold;animation:newBlink 1s infinite;">NEW</span></div>
     <div class="card">
       <div class="dc-box" style="margin-top:0">
-        <p class="dc-p" style="margin:0"><b>考核红线：</b>JIT 转备货率低于 <span class="hl" style="color:#E6331E;font-weight:800">12%</span> 会被义乌仓拉黑，考核周期为 <b>【T-4~T-10】</b>。</p>
-        <p class="dc-p" style="margin:8px 0 0">由于转备货率只看到仓情况，每个 JIT 转备货单都按照最少 <span class="hl" style="color:#E6331E;font-weight:800">20%</span> 去发，防止部分备货单入库慢导致转备货率不合格。</p>
+        <p class="dc-p" style="margin:0"><b>考核红线：</b>JIT 转备货率低于 <span class="hl" style="color:#E6331E;font-weight:800">8%</span> 会被义乌仓拉黑，考核周期为 <b>【T-4~T-10】</b>。</p>
+        <p class="dc-p" style="margin:8px 0 0">由于转备货率只看到仓情况，每个 JIT 转备货单都按照最少 <span class="hl" style="color:#E6331E;font-weight:800">12%</span> 去发，防止部分备货单入库慢导致转备货率不合格。</p>
       </div>
       <div class="dc-sub">Q1：转备货率考核看的是发货率还是到货率？</div>
       <p class="dc-p"><b>A1：</b>到货率</p>
@@ -3146,6 +3146,19 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
 
   <!-- 店铺合规 (原店铺合规板块全部内容) -->
   <div id="seller-compliance" class="seller-panel">
+  <!-- 合规0: IP合规经营白皮书（新增） -->
+  <div class="element-section">
+    <div class="element-title">IP合规经营白皮书 <span id="new-badge-seller-ip-whitepaper" data-nv="35" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;font-size:11px;border-radius:8px;font-weight:bold;animation:newBlink 1s infinite">NEW</span></div>
+    <div class="card">
+      <p style="font-size:14px;color:#333;line-height:2;margin:0 0 4px">为帮助商家规范知识产权合规经营、提前识别侵权风险，平台整理了《IP合规经营白皮书》，可点击下方入口查阅学习。</p>
+      <a href="https://bdl.cdnfe.com/upload_bdl/mens-printed/6337b607-1a36-4dc5-bcf3-e86c10af4d6d.pdf" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 16px;background:#FFF9F3;border:1px solid #FFE0C4;border-left:4px solid #FB7701;border-radius:8px;text-decoration:none;color:#333;transition:background .18s,box-shadow .18s" onmouseover="this.style.background='#FFF2E4';this.style.boxShadow='0 4px 14px rgba(251,119,1,.12)'" onmouseout="this.style.background='#FFF9F3';this.style.boxShadow='none'">
+        <span style="font-size:16px;line-height:1">📄</span>
+        <span style="flex:1;min-width:0;font-size:14px;font-weight:600;color:#222;line-height:1.7">第一部分：基本概念、常见误区与高频场景</span>
+        <span style="font-size:14px;font-weight:700;color:#FB7701;white-space:nowrap">点击查看 →</span>
+      </a>
+    </div>
+  </div>
+
   <!-- 合规0: 服饰商品 · 面料展示与品质描述提醒（新增） -->
 
 <style>
@@ -4212,7 +4225,7 @@ function syncVisualCardBadge() {
 // 每次发布新内容：把 SITE_CONTENT_VERSION +1，并为该次新增内容的角标标记 data-nv=新版本号。
 // 页面打开即视为已阅读当前版本：早于已读基线的历史角标不再显示，仅在新版本发布时才重新亮起
 // 对应新增内容的 NEW 角标（其余角标保持隐藏），彻底避免"历史NEW长期累积/点了才消失"的问题。
-var SITE_CONTENT_VERSION = 34;
+var SITE_CONTENT_VERSION = 35;
 var SEEN_KEY = 'site-content-seen-version';
 function getSeenVersion() {
   try { return parseInt(localStorage.getItem(SEEN_KEY) || '0', 10) || 0; } catch(e) { return 0; }
