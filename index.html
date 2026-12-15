@@ -20,7 +20,7 @@ body { font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; backgr
   display:flex; flex-direction:column; overflow-y:auto; overflow-x:hidden;
 }
 .logo {
-  padding:clamp(12px, 1.4vw, 20px); display:flex; align-items:center; gap:clamp(8px, .8vw, 10px);
+  padding:clamp(10px, 1.1vw, 16px); display:flex; align-items:center; gap:clamp(6px, .7vw, 9px);
   border-bottom:1px solid #f0f0f0; min-width:0;
 }
 .logo-icon {
@@ -30,10 +30,11 @@ body { font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; backgr
 }
 /* 标题字号随视窗缩放且永不折行：窗口再窄也保持单行，不挤动布局 */
 .logo-text {
-  font-size:clamp(10px, 3.6vw, 15px); font-weight:700; color:#333;
+  font-size:clamp(10px, calc(1.35vw - 6px), 14.5px); font-weight:700; color:#333; letter-spacing:-0.2px;
   min-width:0; white-space:nowrap; line-height:1.45;
 }
-.logo-text .logo-sub { font-size:0.74em; font-weight:400; color:#999; }
+.logo-text .amp { display:inline-block; margin:0 2px; }
+.logo-text .logo-sub { display:block; text-align:center; font-size:12px; font-weight:400; color:#8c8c8c; letter-spacing:0.5px; line-height:1.35; }
 .nav { flex:1; padding:10px 0; }
 .nav-item {
   display:flex; align-items:center; gap:clamp(8px, .9vw, 12px);
@@ -800,6 +801,7 @@ img[alt$="微信二维码"] { cursor: zoom-in; }
   .logo{ padding:8px 10px; gap:6px; overflow:hidden; }
   .logo-icon{ width:26px; height:26px; font-size:13px; border-radius:6px; }
   .logo-text{ font-size:clamp(10px, 3.2vw, 12.5px); letter-spacing:0; }
+  .logo-text .logo-sub{ font-size:11px; letter-spacing:0.2px; }
 }
 
 
@@ -852,7 +854,7 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
 <div class="sidebar">
   <div class="logo">
     <div class="logo-icon">T</div>
-    <div class="logo-text">张阿莱小组<br><span class="logo-sub">商家服务站</span></div>
+    <div class="logo-text">印花男装<span class="amp">&amp;</span>童装<span class="logo-sub">商家服务站</span></div>
   </div>
   <div class="nav">
     <a class="nav-item active" onclick="navTo('dashboard', event)"><span class="nav-icon">🏠</span><span>工作台</span></a>
