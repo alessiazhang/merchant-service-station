@@ -842,7 +842,7 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
   <span class="un-icon">🔔</span>
   <div class="un-body">
     <div class="un-title">本次更新</div>
-    <div class="un-text">11月的BSR同款提报和第四批爆款推荐款式已更新完成，请按照页面截至时间完成提报。</div>
+    <div class="un-text">视觉优化板块已新增「童装视觉经验分享」，并精简了视觉风格优化内容，欢迎查看。</div>
   </div>
   <button type="button" class="un-btn" onclick="dismissUpdateNotice()">我已知晓</button>
 </div>
@@ -861,7 +861,7 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
     <a class="nav-item" onclick="navTo('scarcity', event)"><span class="nav-icon">⭐</span><span>版型分享 <span id="new-badge-nav-scarcity-lib" data-nv="27" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></span></a>
     <a class="nav-item" onclick="navTo('sizing', event)"><span class="nav-icon">📏</span><span>尺码信息</span></a>
     <a class="nav-item" onclick="navTo('title', event)"><span class="nav-icon">📝</span><span>标题优化</span></a>
-    <a class="nav-item" onclick="navTo('visual', event)"><span class="nav-icon">🎨</span><span>视觉优化</span><span id="new-badge-nav-visual" data-nv="28" data-manual-seen="1" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
+    <a class="nav-item" onclick="navTo('visual', event)"><span class="nav-icon">🎨</span><span>视觉优化</span><span id="new-badge-nav-visual" data-nv="36" data-manual-seen="1" data-dismiss-group="visual" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
     <a class="nav-item" onclick="navTo('marketing', event)"><span class="nav-icon">📅</span><span>营销节点</span></a>
     <a class="nav-item" onclick="navTo('hotsale', event)"><span class="nav-icon">📈</span><span>印花趋势</span><span id="new-badge-nav-hotsale" data-nv="34" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
     <a class="nav-item" onclick="navTo('tongkuan', event)"><span class="nav-icon">🔥</span><span>爆款推荐</span><span id="new-badge-nav-tongkuan" data-nv="29" data-manual-seen="1" data-dismiss-group="tongkuan" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
@@ -2549,7 +2549,7 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
 
 <!-- 5. 视觉优化 -->
 <div class="section" id="visual">
-  <div class="section-title">视觉优化 <span id="new-badge-visual-title" data-nv="28" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;font-size:11px;border-radius:8px;font-weight:bold;animation:newBlink 1s infinite;">NEW</span></div>
+  <div class="section-title">视觉优化 <span id="new-badge-visual-title" data-nv="36" data-dismiss-group="visual" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;font-size:11px;border-radius:8px;font-weight:bold;animation:newBlink 1s infinite;">NEW</span></div>
 
   <a href="https://alessiazhang.github.io/menswear-visual-kit/" target="_blank" rel="noopener" onclick="dismissVisualCardBadge()" style="display:block;margin-bottom:24px;text-decoration:none">
     <div style="position:relative;overflow:hidden;background:linear-gradient(135deg,#FB7701 0%,#FF9A3D 55%,#FFB25E 100%);border-radius:14px;padding:24px 28px;color:#fff;box-shadow:0 8px 24px rgba(251,119,1,0.30);cursor:pointer;transition:transform 0.2s ease,box-shadow 0.2s ease" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 30px rgba(251,119,1,0.40)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 24px rgba(251,119,1,0.30)'">
@@ -2563,67 +2563,17 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
     </div>
   </a>
 
-    <div class="element-title">视觉风格优化分享</div>
-
-  <div class="card" style="margin-bottom:24px">
-    <h3>步骤一：生成视觉风格图片</h3>
-    <p style="font-size:13px;line-height:1.8"><b>准备工作：</b><br>1. 目标生成视觉风格的图片2-5张<br>2. AI工具</p>
-    <div style="margin-top:12px;padding:12px;background:#f9f9f9;border-radius:8px;font-size:13px;color:#555;line-height:1.8">
-      <b>AI生成提示词举例：</b><br>
-      <b>任务：</b>请参照视觉参考图，裂变出10张高级、时尚的黑色连帽卫衣上身效果图<br>
-      <b>核心要求：</b><br>
-      1. 必须严格按照给出的效果图版型生成，严禁改为其他版型<br>
-      2. 需要呈现不同的背景场景、不同的动作姿态，避免雷同<br>
-      3. 统一采用俯拍/高角度俯视视觉，不露出模特的脸且能完整看到衣服正面<br>
-      <b>输出格式：</b>宽高比3:4，宽>1340px，高>1785px，小于2M，使用时去掉水印
-    </div>
-    <div style="display:flex;gap:40px;margin-top:12px;flex-wrap:wrap">
-      <div style="flex:0 0 auto">
-        <p style="font-size:13px;color:#FB7701;font-weight:600;margin-bottom:8px">📷 视觉参考图</p>
-        <div class="gallery-item" style="width:200px"><img src="images/step1_ref.png" loading="lazy" onclick="openModal(this.src,false)" style="height:200px;object-fit:cover;border-radius:8px"></div>
-      </div>
-      <div style="flex:1;min-width:300px">
-        <p style="font-size:13px;color:#FB7701;font-weight:600;margin-bottom:8px">🎨 AI生成效果（5张）</p>
-        <div class="gallery-grid">
-          <div class="gallery-item"><img src="images/step1_gen1.jpg" loading="lazy" onclick="openModal(this.src,false)"></div>
-          <div class="gallery-item"><img src="images/step1_gen2.jpg" loading="lazy" onclick="openModal(this.src,false)"></div>
-          <div class="gallery-item"><img src="images/step1_gen3.jpg" loading="lazy" onclick="openModal(this.src,false)"></div>
-          <div class="gallery-item"><img src="images/step1_gen4.png" loading="lazy" onclick="openModal(this.src,false)"></div>
-          <div class="gallery-item"><img src="images/step1_gen5.jpg" loading="lazy" onclick="openModal(this.src,false)"></div>
+  <a href="https://alessiazhang.github.io/kidswear-visual-kit/" target="_blank" rel="noopener" onclick="dismissKidsCardBadge()" style="display:block;margin-bottom:24px;text-decoration:none">
+    <div style="position:relative;overflow:hidden;background:linear-gradient(135deg,#FF7BA8 0%,#FF8F6E 55%,#FFA45C 100%);border-radius:14px;padding:24px 28px;color:#fff;box-shadow:0 8px 24px rgba(255,123,168,0.30);cursor:pointer;transition:transform 0.2s ease,box-shadow 0.2s ease" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 30px rgba(255,123,168,0.42)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 24px rgba(255,123,168,0.30)'">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative">
+        <div style="flex:1;min-width:260px">
+          <div style="font-size:21px;font-weight:800;margin-bottom:8px;letter-spacing:0.3px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">童装视觉经验分享<span id="new-badge-visual-kids-card" data-nv="36" data-card-badge="visual-kids-card" style="font-size:12px;font-weight:700;background:rgba(255,255,255,0.24);border:1px solid rgba(255,255,255,0.6);border-radius:999px;padding:1px 9px;line-height:1.7;letter-spacing:0">NEW</span></div>
+          <p style="font-size:14px;line-height:1.9;color:#FFF6F8;margin:0">拆解 POD 童装视觉设计的核心方向：平铺静物、萌趣场景穿搭、隐形人台、细节结构与主题排版。按女童 / 男童 × 不同年龄段给出视觉落地思路与中英双语 AI 提示词，帮你把童装主图做得既童趣又耐看。</p>
         </div>
+        <div style="flex-shrink:0;background:#fff;color:#F2618E;padding:12px 28px;border-radius:30px;font-size:15px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.15);display:inline-flex;align-items:center;gap:6px">查看详情 <span style="transition:transform 0.2s" onmouseover="this.style.transform='translateX(3px)'" onmouseout="this.style.transform='translateX(0)'">→</span></div>
       </div>
     </div>
-  </div>
-
-  <div class="card" style="margin-bottom:24px">
-    <h3>步骤二：替换为商家自己的版型</h3>
-    <p style="font-size:13px;line-height:1.8"><b>准备工作：</b><br>1. 已经生成的样机图片<br>2. 商家自己的版型图片<br>3. AI工具</p>
-    <div style="margin-top:12px;padding:12px;background:#f9f9f9;border-radius:8px;font-size:13px;color:#555;line-height:1.8">
-      <b>AI生成提示词举例：</b><br>
-      <b>任务：</b>请将这件卫衣替换到已生成的五张效果图中<br>
-      <b>核心要求：</b><br>
-      1. 待替换卫衣有拉链，版型需要严格保持一致<br>
-      2. 正面有两个小印花，帽子和背面无印花，不要随意编造细节<br>
-      3. 只替换卫衣即可，其他保持不动<br>
-      <b>输出格式：</b>宽高比3:4，宽>1340px，高>1785px，小于2M，使用时去掉水印
-    </div>
-    <div style="display:flex;gap:40px;margin-top:12px;flex-wrap:wrap">
-      <div style="flex:0 0 auto">
-        <p style="font-size:13px;color:#FB7701;font-weight:600;margin-bottom:8px">📷 版型参考图</p>
-        <div class="gallery-item" style="width:200px"><img src="images/step2_ref.jpg" loading="lazy" onclick="openModal(this.src,false)" style="height:200px;object-fit:cover;border-radius:8px"></div>
-      </div>
-      <div style="flex:1;min-width:300px">
-        <p style="font-size:13px;color:#FB7701;font-weight:600;margin-bottom:8px">🎨 替换后效果（5张）</p>
-        <div class="gallery-grid">
-          <div class="gallery-item"><img src="images/step2_gen1.jpg" loading="lazy" onclick="openModal(this.src,false)"></div>
-          <div class="gallery-item"><img src="images/step2_gen2.jpg" loading="lazy" onclick="openModal(this.src,false)"></div>
-          <div class="gallery-item"><img src="images/step2_gen3.jpg" loading="lazy" onclick="openModal(this.src,false)"></div>
-          <div class="gallery-item"><img src="images/step2_gen4.jpg" loading="lazy" onclick="openModal(this.src,false)"></div>
-          <div class="gallery-item"><img src="images/step2_gen5.jpg" loading="lazy" onclick="openModal(this.src,false)"></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  </a>
 
   <div class="card" style="margin-bottom:24px">
     <h3>📷 轮播图上传注意事项</h3>
@@ -4213,6 +4163,10 @@ function dismissNewBadge(badgeId, storageKey) {
 function dismissVisualCardBadge() {
   dismissNewBadge('new-badge-visual-card', 'visual-card-seen');
 }
+// 童装视觉经验分享卡片：点击进入即视为已读
+function dismissKidsCardBadge() {
+  markCardSeen('visual-kids-card');
+}
 function syncVisualCardBadge() {
   var badge = document.getElementById('new-badge-visual-card');
   if (!badge) { return; }
@@ -4225,7 +4179,7 @@ function syncVisualCardBadge() {
 // 每次发布新内容：把 SITE_CONTENT_VERSION +1，并为该次新增内容的角标标记 data-nv=新版本号。
 // 页面打开即视为已阅读当前版本：早于已读基线的历史角标不再显示，仅在新版本发布时才重新亮起
 // 对应新增内容的 NEW 角标（其余角标保持隐藏），彻底避免"历史NEW长期累积/点了才消失"的问题。
-var SITE_CONTENT_VERSION = 35;
+var SITE_CONTENT_VERSION = 36;
 var SEEN_KEY = 'site-content-seen-version';
 function getSeenVersion() {
   try { return parseInt(localStorage.getItem(SEEN_KEY) || '0', 10) || 0; } catch(e) { return 0; }
@@ -4366,7 +4320,7 @@ function restoreBadges() {
   });
 }
 // 首页「本次更新」提示条：首次进入显示，点「我已知晓」后不再出现（不影响 NEW 角标）
-var NOTICE_KEY = 'badge-v29-update-notice';
+var NOTICE_KEY = 'badge-v36-update-notice';
 function setNoticeHeight(el) {
   var h = (el && el.style.display !== 'none') ? el.offsetHeight : 0;
   document.documentElement.style.setProperty('--notice-h', h + 'px');
