@@ -530,8 +530,10 @@ tr:hover td { background:#FFF5EB; }
 }
 
 /* ===== Title formula tabs ===== */
-.formula-tabs { display:flex; flex-wrap:wrap; gap:0; margin:0; border-bottom:2px solid #f0f0f0; }
-.formula-tab { padding:10px 20px; font-size:14px; cursor:pointer; color:#666; border-bottom:2px solid transparent; margin-bottom:-2px; white-space:nowrap; font-weight:600; transition:color .2s; }
+.formula-tabs { display:flex; flex-direction:column; margin:0; }
+.formula-tab-row { display:flex; flex-wrap:wrap; align-items:center; border-bottom:2px solid #f0f0f0; }
+.formula-row-label { font-size:12px; font-weight:700; color:#FB7701; background:#FFF3E6; border-radius:999px; padding:2px 10px; margin:0 12px 0 0; white-space:nowrap; flex:0 0 auto; }
+.formula-tab { padding:10px 18px; font-size:14px; cursor:pointer; color:#666; border-bottom:2px solid transparent; margin:0 8px -2px 0; white-space:nowrap; font-weight:600; transition:color .2s; }
 .formula-tab.active { color:#FB7701; border-bottom-color:#FB7701; }
 .formula-tab:hover { color:#FB7701; }
 .formula-panel { display:none; padding-top:18px; }
@@ -691,10 +693,10 @@ img[alt$="微信二维码"] { cursor: zoom-in; }
   max-width: 1320px;
   margin: 0 auto;
 }
-#banmove .banmove-grid > .card{ padding: 36px 26px; }
+#banmove .banmove-grid > .card{ padding: 18px 26px; }
 @media (max-width: 640px){
   #banmove .banmove-grid{ grid-template-columns: 1fr; gap: 18px; }
-  #banmove .banmove-grid > .card{ padding: 26px 20px; }
+  #banmove .banmove-grid > .card{ padding: 14px 18px; }
 }
 
 /* 顶部三栏信息区：3 栏 → 2 栏 → 1 栏 */
@@ -862,7 +864,7 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
     <a class="nav-item" onclick="navTo('banmove', event)"><span class="nav-icon">🔄</span><span>底版平移</span></a>
     <a class="nav-item" onclick="navTo('scarcity', event)"><span class="nav-icon">⭐</span><span>版型分享 <span id="new-badge-nav-scarcity-lib" data-nv="27" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></span></a>
     <a class="nav-item" onclick="navTo('sizing', event)"><span class="nav-icon">📏</span><span>尺码信息</span></a>
-    <a class="nav-item" onclick="navTo('title', event)"><span class="nav-icon">📝</span><span>标题优化</span></a>
+    <a class="nav-item" onclick="navTo('title', event)"><span class="nav-icon">📝</span><span>标题优化</span><span id="new-badge-nav-title" data-nv="37" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
     <a class="nav-item" onclick="navTo('visual', event)"><span class="nav-icon">🎨</span><span>视觉优化</span><span id="new-badge-nav-visual" data-nv="36" data-manual-seen="1" data-dismiss-group="visual" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
     <a class="nav-item" onclick="navTo('marketing', event)"><span class="nav-icon">📅</span><span>营销节点</span></a>
     <a class="nav-item" onclick="navTo('hotsale', event)"><span class="nav-icon">📈</span><span>印花趋势</span><span id="new-badge-nav-hotsale" data-nv="34" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
@@ -2393,7 +2395,7 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
 
 <!-- 4. 标题优化 -->
 <div class="section" id="title">
-  <div class="section-title">标题优化</div>
+  <div class="section-title">标题优化 <span id="new-badge-title-section" data-nv="37" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;font-size:11px;border-radius:8px;font-weight:bold;animation:newBlink 1s infinite;">NEW</span></div>
 
   <div class="card" style="margin-bottom:24px">
     <p>我们对前端热销商品的标题进行分析，进一步拆解标题涉及的维度，并按照点击率表现进行排序，最终总结出各类目通用的标题公式。</p>
@@ -2401,13 +2403,31 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
 
   <div class="element-title">各品类标题公式</div>
   <div class="formula-tabs">
-    <div class="formula-tab active" onclick="switchFormulaTab(this,'ft-tshirt')">T恤</div>
-    <div class="formula-tab" onclick="switchFormulaTab(this,'ft-hoodie')">卫衣/连帽衫</div>
-    <div class="formula-tab" onclick="switchFormulaTab(this,'ft-polo')">POLO</div>
-    <div class="formula-tab" onclick="switchFormulaTab(this,'ft-compression')">打底压缩</div>
-    <div class="formula-tab" onclick="switchFormulaTab(this,'ft-sunshirt')">防晒服</div>
-    <div class="formula-tab" onclick="switchFormulaTab(this,'ft-suit')">套装</div>
-    <div class="formula-tab" onclick="switchFormulaTab(this,'ft-coat')">风衣/大衣</div>
+    <div class="formula-tab-row">
+      <span class="formula-row-label">春夏</span>
+      <div class="formula-tab active" onclick="switchFormulaTab(this,'ft-tshirt')">T恤</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-shorts')">短裤</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-polo')">POLO</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-shirtvest')">衬衫/马甲</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-tank')">背心上衣</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-sunshirt')">防晒服</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-functional')">功能服</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-compression')">打底压缩</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-homewear')">家居服/裙/袍</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-swim')">泳衣泳裤</div>
+    </div>
+    <div class="formula-tab-row">
+      <span class="formula-row-label">秋冬</span>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-hoodie')">卫衣/连帽衫</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-suit')">套装</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-pants')">长裤</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-jacket')">外套夹克</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-knit')">毛衣/开衫/针织</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-down')">棉服/羽绒服</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-coat')">风衣/大衣</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-formal')">正装</div>
+      <div class="formula-tab" onclick="switchFormulaTab(this,'ft-onesie')">连体/背带</div>
+    </div>
   </div>
   <div class="formula-panels" style="margin-bottom:24px">
     <div class="formula-panel active" id="ft-tshirt">
@@ -2473,6 +2493,114 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
         </div>
       </div>
     </div>
+    <div class="formula-panel" id="ft-shorts">
+      <div class="card-grid">
+        <div class="card" style="cursor:pointer" onclick="copyFormula(this)">
+          <h3>短裤</h3>
+          <p style="font-size:13px;color:#FB7701;line-height:2">【节日】+【品类】+【人群】+【场景】+【腰型】+【功能特性】+【季节】+【图案/花色】+【风格】+【面料/材质】+【颜色】+【版型】+【长度】+【细节特征】+【规格】+【热搜词】</p>
+
+        </div>
+      </div>
+    </div>
+    <div class="formula-panel" id="ft-shirtvest">
+      <div class="card-grid">
+        <div class="card" style="cursor:pointer" onclick="copyFormula(this)">
+          <h3>衬衫/马甲</h3>
+          <p style="font-size:13px;color:#FB7701;line-height:2">【节日】+【品类】+【人群】+【图案/花色】+【领型】+【袖长】+【场景】+【风格】+【功能特性】+【季节】+【面料/材质】+【颜色】+【闭合方式】+【版型】+【细节特征】+【热搜词】</p>
+
+        </div>
+      </div>
+    </div>
+    <div class="formula-panel" id="ft-pants">
+      <div class="card-grid">
+        <div class="card" style="cursor:pointer" onclick="copyFormula(this)">
+          <h3>长裤</h3>
+          <p style="font-size:13px;color:#FB7701;line-height:2">【节日】+【品类】+【人群】+【场景】+【腰型】+【季节】+【版型】+【功能特性】+【图案/花色】+【风格】+【面料/材质】+【颜色】+【细节特征】+【规格】+【热搜词】</p>
+
+        </div>
+      </div>
+    </div>
+    <div class="formula-panel" id="ft-jacket">
+      <div class="card-grid">
+        <div class="card" style="cursor:pointer" onclick="copyFormula(this)">
+          <h3>外套夹克</h3>
+          <p style="font-size:13px;color:#FB7701;line-height:2">【节日】+【品类】+【人群】+【场景】+【风格】+【领型】+【版型】+【闭合方式】+【功能特性】+【季节】+【面料/材质】+【颜色】+【图案/花色】+【细节特征】+【热搜词】</p>
+
+        </div>
+      </div>
+    </div>
+    <div class="formula-panel" id="ft-formal">
+      <div class="card-grid">
+        <div class="card" style="cursor:pointer" onclick="copyFormula(this)">
+          <h3>正装</h3>
+          <p style="font-size:13px;color:#FB7701;line-height:2">【节日】+【品类】+【人群】+【场景】+【风格】+【领型】+【版型】+【闭合方式】+【季节】+【面料/材质】+【颜色】+【图案/花色】+【细节特征】+【规格】+【热搜词】</p>
+
+        </div>
+      </div>
+    </div>
+    <div class="formula-panel" id="ft-down">
+      <div class="card-grid">
+        <div class="card" style="cursor:pointer" onclick="copyFormula(this)">
+          <h3>棉服/羽绒服</h3>
+          <p style="font-size:13px;color:#FB7701;line-height:2">【节日】+【品类】+【人群】+【场景】+【功能特性】+【版型】+【领型】+【季节】+【风格】+【面料/材质】+【颜色】+【图案/花色】+【闭合方式】+【细节特征】+【规格】+【热搜词】</p>
+
+        </div>
+      </div>
+    </div>
+    <div class="formula-panel" id="ft-knit">
+      <div class="card-grid">
+        <div class="card" style="cursor:pointer" onclick="copyFormula(this)">
+          <h3>毛衣/开衫/针织</h3>
+          <p style="font-size:13px;color:#FB7701;line-height:2">【节日】+【品类】+【人群】+【领型】+【场景】+【风格】+【袖长】+【季节】+【功能特性】+【图案/花色】+【面料/材质】+【颜色】+【版型】+【闭合方式】+【细节特征】+【热搜词】</p>
+
+        </div>
+      </div>
+    </div>
+    <div class="formula-panel" id="ft-tank">
+      <div class="card-grid">
+        <div class="card" style="cursor:pointer" onclick="copyFormula(this)">
+          <h3>背心上衣</h3>
+          <p style="font-size:13px;color:#FB7701;line-height:2">【节日】+【品类】+【人群】+【场景】+【领型】+【功能特性】+【风格】+【季节】+【图案/花色】+【面料/材质】+【颜色】+【版型】+【细节特征】+【规格】+【热搜词】</p>
+
+        </div>
+      </div>
+    </div>
+    <div class="formula-panel" id="ft-homewear">
+      <div class="card-grid">
+        <div class="card" style="cursor:pointer" onclick="copyFormula(this)">
+          <h3>家居服/裙/袍</h3>
+          <p style="font-size:13px;color:#FB7701;line-height:2">【节日】+【品类】+【人群】+【场景】+【季节】+【功能特性】+【风格】+【面料/材质】+【图案/花色】+【颜色】+【版型】+【细节特征】+【规格】+【热搜词】</p>
+
+        </div>
+      </div>
+    </div>
+    <div class="formula-panel" id="ft-functional">
+      <div class="card-grid">
+        <div class="card" style="cursor:pointer" onclick="copyFormula(this)">
+          <h3>功能服</h3>
+          <p style="font-size:13px;color:#FB7701;line-height:2">【节日】+【品类】+【人群】+【场景】+【功能特性】+【领型】+【袖长】+【季节】+【风格】+【面料/材质】+【颜色】+【图案/花色】+【版型】+【细节特征】+【规格】+【热搜词】</p>
+
+        </div>
+      </div>
+    </div>
+    <div class="formula-panel" id="ft-swim">
+      <div class="card-grid">
+        <div class="card" style="cursor:pointer" onclick="copyFormula(this)">
+          <h3>泳衣泳裤</h3>
+          <p style="font-size:13px;color:#FB7701;line-height:2">【节日】+【品类】+【人群】+【场景】+【季节】+【功能特性】+【图案/花色】+【腰型】+【风格】+【面料/材质】+【颜色】+【版型】+【长度】+【细节特征】+【热搜词】</p>
+
+        </div>
+      </div>
+    </div>
+    <div class="formula-panel" id="ft-onesie">
+      <div class="card-grid">
+        <div class="card" style="cursor:pointer" onclick="copyFormula(this)">
+          <h3>连体/背带</h3>
+          <p style="font-size:13px;color:#FB7701;line-height:2">【节日】+【品类】+【人群】+【场景】+【风格】+【功能特性】+【季节】+【面料/材质】+【颜色】+【图案/花色】+【版型】+【细节特征】+【闭合方式】+【规格】+【热搜词】</p>
+
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="element-title">标题生成工具</div>
@@ -2494,6 +2622,18 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
         <option value="sunshirt">防晒服</option>
         <option value="suit">套装</option>
         <option value="coat">风衣/大衣</option>
+        <option value="shorts">短裤</option>
+        <option value="shirtvest">衬衫/马甲</option>
+        <option value="pants">长裤</option>
+        <option value="jacket">外套夹克</option>
+        <option value="formal">正装</option>
+        <option value="down">棉服/羽绒服</option>
+        <option value="knit">毛衣/开衫/针织</option>
+        <option value="tank">背心上衣</option>
+        <option value="homewear">家居服/裙/袍</option>
+        <option value="functional">功能服</option>
+        <option value="swim">泳衣泳裤</option>
+        <option value="onesie">连体/背带</option>
       </select>
       <div id="sunProtectionOption" style="display:none;margin-top:12px;padding:12px;background:#FFF5EB;border-radius:8px;border:1px solid #FB7701">
         <label style="font-size:14px;color:#333;font-weight:600">是否具有防晒资质？</label>
@@ -3178,10 +3318,15 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
 .vf-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
 .vf-case{background:#fff;border:1px solid #EFEFEF;border-radius:10px;padding:14px 16px;transition:border-color .18s,box-shadow .18s}
 .vf-case:hover{border-color:#FFCBA3;box-shadow:0 4px 14px rgba(251,119,1,.10)}
-.vf-no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#FB7701;color:#fff;font-size:12px;font-weight:700;margin-bottom:8px}
-.vf-case h4{font-size:14px;color:#222;margin:0 0 6px;font-weight:700}
+.vf-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.vf-no{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#FB7701;color:#fff;font-size:12px;font-weight:700;flex:0 0 22px}
+.vf-case h4{display:block;font-size:14px;color:#222;margin:0;font-weight:700}
 .vf-case p{font-size:13px;color:#666;line-height:1.9;margin:0}
 .vf-warn{margin-top:18px;background:#FEF2F2;border:1px solid #FBD5D5;border-radius:10px;padding:12px 16px;font-size:13px;color:#B42318;line-height:1.9}
+.vf-warn-title{margin-bottom:2px}
+.vf-warn-row{display:flex;align-items:flex-start}
+.vf-warn-no{flex:0 0 22px}
+.vf-warn-row + .vf-warn-row{margin-top:2px}
 </style>
 
   <div class="element-section" style="margin-top:0">
@@ -3195,19 +3340,19 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
       <p style="font-size:14px;color:#333;line-height:2;margin:16px 0 0"><b>以下为常见的视觉欺诈情形：</b></p>
       <div class="vf-cases">
         <div class="vf-case">
-          <div class="vf-no">1</div>
-          <h4>单件配套装图</h4>
+          <div class="vf-head"><div class="vf-no">1</div><h4>单件配套装图</h4></div>
           <p>只卖 1 件，主图/附图却是成套搭配上身效果，画面中能清楚看到 2 件及以上，且未标注实际售卖件数。</p>
         </div>
         <div class="vf-case">
-          <div class="vf-no">2</div>
-          <h4>图片多件 · 实发一件</h4>
+          <div class="vf-head"><div class="vf-no">2</div><h4>图片多件 · 实发一件</h4></div>
           <p>多件叠加、平铺铺开、拆解陈列等手法让画面里出现多件同款，实际发货只有 1 件。</p>
         </div>
       </div>
 
       <div class="vf-warn">
-        ⚠️ <b>提醒：</b>视觉欺诈属于商品信息不实，单件商品可能会被转入套装路径，同时商品下架欧美站点，并且视觉欺诈售后极高，后续还将面临售后赔付问题。
+        <div class="vf-warn-title">⚠️ <b>提醒：</b></div>
+        <div class="vf-warn-row"><span class="vf-warn-no">1.</span><span>视觉欺诈属于商品信息不实，单件商品可能会被转入套装路径，同时商品下架欧美站点，并且视觉欺诈售后极高，后续还将面临售后赔付问题。</span></div>
+        <div class="vf-warn-row"><span class="vf-warn-no">2.</span><span>视觉欺诈会判为描述不符违规，会计入店铺违规次数，多次命中会升级触发店铺限制。</span></div>
       </div>
     </div>
   </div>
@@ -4181,7 +4326,7 @@ function syncVisualCardBadge() {
 // 每次发布新内容：把 SITE_CONTENT_VERSION +1，并为该次新增内容的角标标记 data-nv=新版本号。
 // 页面打开即视为已阅读当前版本：早于已读基线的历史角标不再显示，仅在新版本发布时才重新亮起
 // 对应新增内容的 NEW 角标（其余角标保持隐藏），彻底避免"历史NEW长期累积/点了才消失"的问题。
-var SITE_CONTENT_VERSION = 36;
+var SITE_CONTENT_VERSION = 37;
 var SEEN_KEY = 'site-content-seen-version';
 function getSeenVersion() {
   try { return parseInt(localStorage.getItem(SEEN_KEY) || '0', 10) || 0; } catch(e) { return 0; }
@@ -4475,94 +4620,62 @@ function copyLink(text) {
   copyWithToast(text, null, '开店链接');
 }
 
-function copyTitlePrompt() {
-  var cat = document.getElementById('titleCategory').value;
-  var formulas = {
-    'T恤': 'T恤标题公式【节日 + 人群 + 图案/花色 + 领型 + 袖长 + 场景 + 风格 + 功能特性 + 季节 + 面料/材质 + 颜色 + 版型 + 细节 + 规格 + 热搜词】',
-    '卫衣/连帽衫': '卫衣/连帽衫标题公式【节日 + 品类 + 人群 + 领型 + 场景 + 风格 + 袖长 + 季节 + 功能特性 + 图案/花色 + 面料/材质 + 颜色 + 版型 + 细节 + 闭合 + 热搜词】',
-    'POLO': 'POLO标题公式【节日 + 品类 + 人群 + 领型 + 门襟 + 图案/花色 + 场景 + 风格 + 功能特性 + 季节 + 袖长 + 面料/材质 + 颜色 + 版型 + 细节 + 规格 + 热搜词】',
-    '打底压缩': '打底压缩标题公式【节日 + 品类 + 人群 + 功能特性 + 场景 + 领型 + 袖长 + 季节 + 风格 + 面料/材质 + 颜色 + 图案/花色 + 版型 + 细节 + 规格 + 热搜词】',
-    '防晒服': '防晒服标题公式【节日 + 品类 + 人群 + 场景 + 功能特性 + 领型 + 袖长 + 季节 + 风格 + 面料/材质 + 颜色 + 图案/花色 + 版型 + 细节 + 规格 + 热搜词】',
-    '套装': '套装标题公式【节日 + 品类 + 人群 + 规格 + 场景 + 季节 + 版型 + 风格 + 功能特性 + 图案/花色 + 面料/材质 + 颜色 + 细节特征 + 热搜词】',
-    '风衣/大衣': '风衣/大衣标题公式【节日 + 品类 + 人群 + 场景 + 风格 + 领型 + 版型 + 闭合方式 + 功能特性 + 季节 + 面料/材质 + 颜色 + 图案/花色 + 细节特征 + 规格 + 热搜词】'
-  };
-  var catText = {'tshirt':'T恤','hoodie':'卫衣/连帽衫','polo':'POLO','compression':'打底压缩','sunshirt':'防晒服','suit':'套装','coat':'风衣/大衣'}[cat] || 'T恤';
-  var formula = formulas[catText] || formulas['T恤'];
-  var text = '角色：你是一位精通TEMU平台算法与欧美消费习惯的跨境电商运营专家\n' +
-    '任务：请结合上传的【商品图片】和【标题关键词枚举表格】，严格按照' + formula + '为该商品撰写符合TEMU要求的英文标题\n' +
-    'TEMU商品标题硬性要求：\n' +
-    '1. 中文标题控制在100字符，英文标题控制在250字符，前70字符放置最核心卖点\n' +
-    '2. 严禁出现任何促销词（如Sale, Free Shipping, Best Seller）、无意义堆砌词及品牌侵权词\n' +
-    '3. 若枚举表中的词无法精准覆盖图片的特征（如特定的图案/印花细节、面料视觉效果等），请结合图片本身的视觉特征，自动补充最贴切、最地道的英文词汇填充到对应位置\n' +
-    '4. 英文标题每个实词首字母大写，半角标点，阅读自然顺畅\n' +
-    '输出格式：请分别输出中文和英文的商品标题，标明标题占用的字符数和标题撰写逻辑';
-  // Add sun protection warning if needed
-  var catVal = document.getElementById('titleCategory').value;
-  if (catVal === 'sunshirt') {
+var TITLE_CATS = {
+  tshirt: { name: 'T恤', formula: '节日 + 人群 + 图案/花色 + 领型 + 袖长 + 场景 + 风格 + 功能特性 + 季节 + 面料/材质 + 颜色 + 版型 + 细节 + 规格 + 热搜词' },
+  hoodie: { name: '卫衣/连帽衫', formula: '节日 + 品类 + 人群 + 领型 + 场景 + 风格 + 袖长 + 季节 + 功能特性 + 图案/花色 + 面料/材质 + 颜色 + 版型 + 细节 + 闭合 + 热搜词' },
+  polo: { name: 'POLO', formula: '节日 + 品类 + 人群 + 领型 + 门襟 + 图案/花色 + 场景 + 风格 + 功能特性 + 季节 + 袖长 + 面料/材质 + 颜色 + 版型 + 细节 + 规格 + 热搜词' },
+  compression: { name: '打底压缩', formula: '节日 + 品类 + 人群 + 功能特性 + 场景 + 领型 + 袖长 + 季节 + 风格 + 面料/材质 + 颜色 + 图案/花色 + 版型 + 细节 + 规格 + 热搜词' },
+  sunshirt: { name: '防晒服', formula: '节日 + 品类 + 人群 + 场景 + 功能特性 + 领型 + 袖长 + 季节 + 风格 + 面料/材质 + 颜色 + 图案/花色 + 版型 + 细节 + 规格 + 热搜词' },
+  suit: { name: '套装', formula: '节日 + 品类 + 人群 + 规格 + 场景 + 季节 + 版型 + 风格 + 功能特性 + 图案/花色 + 面料/材质 + 颜色 + 细节特征 + 热搜词' },
+  coat: { name: '风衣/大衣', formula: '节日 + 品类 + 人群 + 场景 + 风格 + 领型 + 版型 + 闭合方式 + 功能特性 + 季节 + 面料/材质 + 颜色 + 图案/花色 + 细节特征 + 规格 + 热搜词' },
+  shorts: { name: '短裤', formula: '节日 + 品类 + 人群 + 场景 + 腰型 + 功能特性 + 季节 + 图案/花色 + 风格 + 面料/材质 + 颜色 + 版型 + 长度 + 细节特征 + 规格 + 热搜词' },
+  shirtvest: { name: '衬衫/马甲', formula: '节日 + 品类 + 人群 + 图案/花色 + 领型 + 袖长 + 场景 + 风格 + 功能特性 + 季节 + 面料/材质 + 颜色 + 闭合方式 + 版型 + 细节特征 + 热搜词' },
+  pants: { name: '长裤', formula: '节日 + 品类 + 人群 + 场景 + 腰型 + 季节 + 版型 + 功能特性 + 图案/花色 + 风格 + 面料/材质 + 颜色 + 细节特征 + 规格 + 热搜词' },
+  jacket: { name: '外套夹克', formula: '节日 + 品类 + 人群 + 场景 + 风格 + 领型 + 版型 + 闭合方式 + 功能特性 + 季节 + 面料/材质 + 颜色 + 图案/花色 + 细节特征 + 热搜词' },
+  formal: { name: '正装', formula: '节日 + 品类 + 人群 + 场景 + 风格 + 领型 + 版型 + 闭合方式 + 季节 + 面料/材质 + 颜色 + 图案/花色 + 细节特征 + 规格 + 热搜词' },
+  down: { name: '棉服/羽绒服', formula: '节日 + 品类 + 人群 + 场景 + 功能特性 + 版型 + 领型 + 季节 + 风格 + 面料/材质 + 颜色 + 图案/花色 + 闭合方式 + 细节特征 + 规格 + 热搜词' },
+  knit: { name: '毛衣/开衫/针织', formula: '节日 + 品类 + 人群 + 领型 + 场景 + 风格 + 袖长 + 季节 + 功能特性 + 图案/花色 + 面料/材质 + 颜色 + 版型 + 闭合方式 + 细节特征 + 热搜词' },
+  tank: { name: '背心上衣', formula: '节日 + 品类 + 人群 + 场景 + 领型 + 功能特性 + 风格 + 季节 + 图案/花色 + 面料/材质 + 颜色 + 版型 + 细节特征 + 规格 + 热搜词' },
+  homewear: { name: '家居服/裙/袍', formula: '节日 + 品类 + 人群 + 场景 + 季节 + 功能特性 + 风格 + 面料/材质 + 图案/花色 + 颜色 + 版型 + 细节特征 + 规格 + 热搜词' },
+  functional: { name: '功能服', formula: '节日 + 品类 + 人群 + 场景 + 功能特性 + 领型 + 袖长 + 季节 + 风格 + 面料/材质 + 颜色 + 图案/花色 + 版型 + 细节特征 + 规格 + 热搜词' },
+  swim: { name: '泳衣泳裤', formula: '节日 + 品类 + 人群 + 场景 + 季节 + 功能特性 + 图案/花色 + 腰型 + 风格 + 面料/材质 + 颜色 + 版型 + 长度 + 细节特征 + 热搜词' },
+  onesie: { name: '连体/背带', formula: '节日 + 品类 + 人群 + 场景 + 风格 + 功能特性 + 季节 + 面料/材质 + 颜色 + 图案/花色 + 版型 + 细节特征 + 闭合方式 + 规格 + 热搜词' }
+};
+function titleCat(key){ return TITLE_CATS[key] || TITLE_CATS.tshirt; }
+function titlePromptHTML(key){
+  var c = titleCat(key);
+  var dims = c.formula.split(' + ');
+  var warning = '';
+  if (key === 'sunshirt') {
     var hasSP = document.getElementById('hasSunProtection');
     if (hasSP && hasSP.value === 'no') {
-      // 删除功能特性维度，替换公式
-      text = text.replace('【节日 + 品类 + 人群 + 场景 + 功能特性 + 领型 + 袖长 + 季节 + 风格 + 面料/材质 + 颜色 + 图案/花色 + 版型 + 细节 + 规格 + 热搜词】', '【节日 + 品类 + 人群 + 场景 + 领型 + 袖长 + 季节 + 风格 + 面料/材质 + 颜色 + 图案/花色 + 版型 + 细节 + 规格 + 热搜词】');
-      text = text.replace('功能特性 + ', '');
-      text += '\n\n⚠️ 特别提醒：您选择了"无防晒资质"，请勿在标题中添加任何防晒相关表述，包括但不限于：UPF50+、UV Protection、Sun Protection、防晒、遮阳、防紫外线等功能特性描述，否则可能面临合规风险。';
+      dims = dims.filter(function(d){ return d !== '功能特性'; });
+      warning = '<br>⚠️ 特别提醒：您选择了"无防晒资质"，请勿在标题中添加任何防晒相关表述，包括但不限于：UPF50+、UV Protection、Sun Protection、防晒、遮阳、防紫外线等功能特性描述，否则可能面临合规风险。';
     }
   }
+  var formula = c.name + '标题公式【' + dims.join(' + ') + '】';
+  return '<b>角色：</b>你是一位精通TEMU平台算法与欧美消费习惯的跨境电商运营专家<br>' +
+    '<b>任务：</b>请结合上传的【商品图片】和【标题关键词枚举表格】，严格按照' + formula + '为该商品撰写符合TEMU要求的英文标题<br>' +
+    '<b>TEMU商品标题硬性要求：</b><br>1. 中文标题控制在100字符，英文标题控制在250字符，前70字符放置最核心卖点<br>2. 严禁出现任何促销词（如Sale, Free Shipping, Best Seller）、无意义堆砌词及品牌侵权词<br>3. 若枚举表中的词无法精准覆盖图片的特征（如特定的图案/印花细节、面料视觉效果等），请结合图片本身的视觉特征，自动补充最贴切、最地道的英文词汇填充到对应位置<br>4. 英文标题每个实词首字母大写，半角标点，阅读自然顺畅<br><b>输出格式：</b>请分别输出中文和英文的商品标题，标明标题占用的字符数和标题撰写逻辑' + warning;
+}
+function copyTitlePrompt() {
+  var key = document.getElementById('titleCategory').value;
+  var html = titlePromptHTML(key);
+  var text = html.replace(/<br>/g, '\n').replace(/<\/?b>/g, '');
   copyText(text);
 }
-
-function handleTitleImgUpload(input) {
-  if (input.files && input.files[0]) {
-    var reader = new FileReader();
-    reader.onload = function(e) {
-      document.getElementById('titlePreviewImg').src = e.target.result;
-      document.getElementById('titlePreviewName').textContent = input.files[0].name;
-      document.getElementById('titleUploadPreview').style.display = 'block';
-    }
-    reader.readAsDataURL(input.files[0]);
-  }
-}
-
 function updateTitlePrompt() {
   var cat = document.getElementById('titleCategory');
-  var catText = {'tshirt':'T恤','hoodie':'卫衣/连帽衫','polo':'POLO','compression':'打底压缩','sunshirt':'防晒服','suit':'套装','coat':'风衣/大衣'}[cat.value] || 'T恤';
-  // Show/hide sun protection option
   var sunOpt = document.getElementById('sunProtectionOption');
   if (sunOpt) {
     sunOpt.style.display = (cat.value === 'sunshirt') ? 'block' : 'none';
   }
-  var formulas = {
-    'T恤': 'T恤标题公式【节日 + 人群 + 图案/花色 + 领型 + 袖长 + 场景 + 风格 + 功能特性 + 季节 + 面料/材质 + 颜色 + 版型 + 细节 + 规格 + 热搜词】',
-    '卫衣/连帽衫': '卫衣/连帽衫标题公式【节日 + 品类 + 人群 + 领型 + 场景 + 风格 + 袖长 + 季节 + 功能特性 + 图案/花色 + 面料/材质 + 颜色 + 版型 + 细节 + 闭合 + 热搜词】',
-    'POLO': 'POLO标题公式【节日 + 品类 + 人群 + 领型 + 门襟 + 图案/花色 + 场景 + 风格 + 功能特性 + 季节 + 袖长 + 面料/材质 + 颜色 + 版型 + 细节 + 规格 + 热搜词】',
-    '打底压缩': '打底压缩标题公式【节日 + 品类 + 人群 + 功能特性 + 场景 + 领型 + 袖长 + 季节 + 风格 + 面料/材质 + 颜色 + 图案/花色 + 版型 + 细节 + 规格 + 热搜词】',
-    '防晒服': '防晒服标题公式【节日 + 品类 + 人群 + 场景 + 功能特性 + 领型 + 袖长 + 季节 + 风格 + 面料/材质 + 颜色 + 图案/花色 + 版型 + 细节 + 规格 + 热搜词】',
-    '套装': '套装标题公式【节日 + 品类 + 人群 + 规格 + 场景 + 季节 + 版型 + 风格 + 功能特性 + 图案/花色 + 面料/材质 + 颜色 + 细节特征 + 热搜词】',
-    '风衣/大衣': '风衣/大衣标题公式【节日 + 品类 + 人群 + 场景 + 风格 + 领型 + 版型 + 闭合方式 + 功能特性 + 季节 + 面料/材质 + 颜色 + 图案/花色 + 细节特征 + 规格 + 热搜词】'
-  };
-  var formula = formulas[catText] || formulas['T恤'];
   var box = document.getElementById('titlePromptBox');
   if (box) {
-    box.innerHTML = '<b>角色：</b>你是一位精通TEMU平台算法与欧美消费习惯的跨境电商运营专家<br>' +
-      '<b>任务：</b>请结合上传的【商品图片】和【标题关键词枚举表格】，严格按照' + formula + '为该商品撰写符合TEMU要求的英文标题<br>' +
-      '<b>TEMU商品标题硬性要求：</b><br>1. 中文标题控制在100字符，英文标题控制在250字符，前70字符放置最核心卖点<br>2. 严禁出现任何促销词（如Sale, Free Shipping, Best Seller）、无意义堆砌词及品牌侵权词<br>3. 若枚举表中的词无法精准覆盖图片的特征（如特定的图案/印花细节、面料视觉效果等），请结合图片本身的视觉特征，自动补充最贴切、最地道的英文词汇填充到对应位置<br>4. 英文标题每个实词首字母大写，半角标点，阅读自然顺畅<br><b>输出格式：</b>请分别输出中文和英文的商品标题，标明标题占用的字符数和标题撰写逻辑' +
+    box.innerHTML = titlePromptHTML(cat.value) +
       '<button onclick="copyTitlePrompt()" style="position:absolute;top:8px;right:8px;padding:4px 12px;background:#FB7701;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:12px">复制提示词</button>';
   }
-  // Add sun protection warning if needed
-  if (cat.value === 'sunshirt') {
-    var hasSP = document.getElementById('hasSunProtection');
-    if (hasSP && hasSP.value === 'no') {
-      // 删除功能特性维度
-      box.innerHTML = box.innerHTML.replace('功能特性 + ', '');
-      box.innerHTML = box.innerHTML.replace('【节日 + 品类 + 人群 + 场景 + 功能特性 + 领型', '【节日 + 品类 + 人群 + 场景 + 领型');
-      // 添加警告
-      var warnDiv = document.createElement('div');
-      warnDiv.style.cssText = 'background:#fff3cd;border:1px solid #ffc107;border-radius:4px;padding:8px 12px;margin-top:8px;font-size:13px;color:#856404';
-      warnDiv.innerHTML = '⚠️ <b>防晒资质提醒：</b>您选择了"无防晒资质"，公式已自动删除【功能特性】维度。请勿在标题中出现任何防晒相关表述，包括但不限于：UPF50+、UV Protection、Sun Protection、防晒、遮阳、防紫外线等。';
-      box.appendChild(warnDiv);
-    }
-  }
 }
-
 function handleImgUpload(input) {
   if (input.files && input.files[0]) {
     var reader = new FileReader();
