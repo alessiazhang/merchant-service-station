@@ -857,7 +857,7 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
   <span class="un-icon">🔔</span>
   <div class="un-body">
     <div class="un-title">本次更新</div>
-    <div class="un-text"><strong class="un-key">视觉优化</strong>更新「男装视觉经验分享」「童装视觉经验分享」，<strong class="un-key">卖家课堂</strong>更新「IP合规经营白皮书」第二部分，请移步到对应板块查看。</div>
+    <div class="un-text"><strong class="un-key">版型分享</strong>新增「春夏面料&amp;版型趋势」，<strong class="un-key">视觉优化</strong>更新「男装视觉经验分享」「童装视觉经验分享」，请移步到对应板块查看。</div>
   </div>
   <button type="button" class="un-btn" onclick="dismissUpdateNotice()">我已知晓</button>
 </div>
@@ -873,7 +873,7 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
     <a class="nav-item active" onclick="navTo('dashboard', event)"><span class="nav-icon">🏠</span><span>工作台</span></a>
     <a class="nav-item" onclick="navTo('category', event)"><span class="nav-icon">📋</span><span>类目路径</span> <span id="new-badge-nav-category" data-nv="33" data-manual-seen="1" data-dismiss-group="category" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
     <a class="nav-item" onclick="navTo('banmove', event)"><span class="nav-icon">🔄</span><span>底版平移</span></a>
-    <a class="nav-item" onclick="navTo('scarcity', event)"><span class="nav-icon">⭐</span><span>版型分享 <span id="new-badge-nav-scarcity-lib" data-nv="27" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></span></a>
+    <a class="nav-item" onclick="navTo('scarcity', event)"><span class="nav-icon">⭐</span><span>版型分享 <span id="new-badge-nav-scarcity-lib" data-nv="40" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></span></a>
     <a class="nav-item" onclick="navTo('sizing', event)"><span class="nav-icon">📏</span><span>尺码信息</span></a>
     <a class="nav-item" onclick="navTo('title', event)"><span class="nav-icon">📝</span><span>标题优化</span><span id="new-badge-nav-title" data-nv="37" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
     <a class="nav-item" onclick="navTo('visual', event)"><span class="nav-icon">🎨</span><span>视觉优化</span><span id="new-badge-nav-visual" data-nv="39" data-manual-seen="1" data-dismiss-group="visual" style="display:inline-block;margin-left:6px;padding:1px 8px;background:#FF4444;color:#fff;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;animation:pulse 1.5s infinite">NEW</span></a>
@@ -1036,8 +1036,8 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
 
 <div class="section-title" style="margin-top:32px">重点关注</div>
   <div class="card-grid">
-    <div class="card" style="cursor:pointer" onclick="navTo('hotsale', event)"><h3>🎄 印花趋势专题</h3><p>根据本小组负责类目的top 200，整理了9月印花趋势和版型趋势，请移步「印花趋势」板块点击详情查看。</p></div>
-    <div class="card" style="cursor:pointer" onclick="navTo('tongkuan', event)"><h3>🏷️ 重点款式提报</h3><p>若您经营的商品与目标商品<b>完全同款</b>，可以填写问卷提报给我们，商品有机会在平台推荐中获得更多曝光。</p></div>
+    <div class="card" style="cursor:pointer" onclick="navTo('scarcity', event)"><h3>🌱 春夏版型趋势</h3><p>春夏版型趋势已更新，点击跳转至「版型分享」板块查看版型详情与上新路径。</p></div>
+    <div class="card" style="cursor:pointer" onclick="navTo('visual', event)"><h3>🎨 视觉优化专题</h3><p>基于前端的点击率、转化率数据，按品类拆解男装、童装主图视觉方向，同时提供各区域人种特征及品类适配场景示例，点击跳转至「视觉优化」板块查看。</p></div>
     <div class="card" style="cursor:pointer" onclick="navTo('seller', event)"><h3>📚 卖家课堂合集</h3><p>根据商家常见问题分为「店铺运营」「店铺合规」两大板块，帮助商家合规经营、减少违规损失，玩转爆单技巧。</p></div>
     <div class="card" style="cursor:pointer" onclick="navTo('news', event)"><h3>📰 近期资讯 <span id="new-badge-dash-news" data-nv="15" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;font-size:11px;border-radius:8px;font-weight:bold;animation:newBlink 1.2s infinite">NEW</span></h3><p>近期新增<b>德国授权代表（AR）信息填写</b>、<b>「绿点」标识整改要求</b>与<b>多国包装回收标识整改要求</b>，另有波兰、意大利、西班牙等站点合规提醒；店铺运营侧新增<b>「批量修改商品标题」</b>功能。</p></div>
   </div>
@@ -1880,7 +1880,7 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
 </div>
 
 <div class="section" id="scarcity">
-  <div class="section-title">版型分享 <span id="new-badge-scarcity-title" data-nv="27" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;font-size:11px;border-radius:8px;font-weight:bold;animation:newBlink 1s infinite;">NEW</span></div>
+  <div class="section-title">版型分享 <span id="new-badge-scarcity-title" data-nv="40" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;font-size:11px;border-radius:8px;font-weight:bold;animation:newBlink 1s infinite;">NEW</span></div>
   <p style="color:#666;margin-bottom:24px">以下为近期热门的版型分享，包含上新路径和参考图片。</p>
 
   <!-- 版型1: 版型库（纸样下载） -->
@@ -1895,21 +1895,36 @@ body.notice-open{ padding-top:calc(var(--notice-h, 0px) + 16px); }
     </div>
   </div>
 
-  <!-- 版型1.2: 图案底版&视觉拓展直播PPT -->
+  <!-- 版型1.2: 秋冬版型&视觉拓展直播PPT -->
   <div class="element-section" id="pattern-print-base-ppt">
-    <div class="element-title">图案底版&amp;视觉拓展直播PPT</div>
+    <div class="element-title">秋冬版型&amp;视觉拓展</div>
     <div class="card path-card">
       <div class="meta">
         <div class="label">直播课件</div>
         <div class="path-note" style="color:#333">直播课件已整理成 PPT，点击下方链接即可在线查看。</div>
         <div style="margin-top:12px">
-          <a href="https://bdl.cdnfe.com/upload_bdl/mens-printed/3e99677b-b277-4fa2-8484-2b9b77c2d267.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:8px 20px;background:#FB7701;color:#fff;border-radius:6px;text-decoration:none;font-size:14px">📄 图案底版&amp;视觉拓展直播PPT →</a>
+          <a href="https://bdl.cdnfe.com/upload_bdl/mens-printed/3e99677b-b277-4fa2-8484-2b9b77c2d267.pdf" target="_blank" rel="noopener" class="trend-ppt-btn">📄 秋冬版型&amp;视觉拓展直播PPT →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 版型1.3: 春夏面料&版型趋势 -->
+  <div class="element-section" id="pattern-spring-fabric-trend">
+    <div class="element-title">春夏面料&amp;版型趋势 <span id="new-badge-scarcity-spring" data-nv="40" style="display:inline-block;padding:1px 8px;background:#FF4444;color:#fff;font-size:11px;border-radius:8px;font-weight:bold;animation:newBlink 1s infinite;">NEW</span></div>
+    <div class="card path-card">
+      <div class="meta">
+        <div class="label">趋势报告</div>
+        <div class="path-note" style="color:#333">春夏面料&amp;版型趋势已整理成 PDF，点击下方链接即可在线查看。</div>
+        <div style="margin-top:12px">
+          <a href="https://bdl.cdnfe.com/upload_bdl/mens-printed/ee538973-319a-4ff9-a169-ca047943c46b.pdf" target="_blank" rel="noopener" class="trend-ppt-btn">📄 春夏面料&amp;版型趋势 →</a>
         </div>
       </div>
     </div>
   </div>
 
   <style>
+  .trend-ppt-btn{display:inline-flex;align-items:center;justify-content:center;min-width:300px;box-sizing:border-box;padding:8px 20px;background:#FB7701;color:#fff;border-radius:6px;text-decoration:none;font-size:14px;white-space:nowrap}
   .bs-sex-label{font-size:13px;font-weight:600;color:#999;letter-spacing:.2px;margin:14px 0 6px;line-height:1.5}
   .bs-sex-label:first-child{margin-top:0}
   .meta .label + .bs-sex-label{margin-top:0}
@@ -4356,7 +4371,7 @@ function syncVisualCardBadge() {
 // 每次发布新内容：把 SITE_CONTENT_VERSION +1，并为该次新增内容的角标标记 data-nv=新版本号。
 // 页面打开即视为已阅读当前版本：早于已读基线的历史角标不再显示，仅在新版本发布时才重新亮起
 // 对应新增内容的 NEW 角标（其余角标保持隐藏），彻底避免"历史NEW长期累积/点了才消失"的问题。
-var SITE_CONTENT_VERSION = 39;
+var SITE_CONTENT_VERSION = 40;
 var SEEN_KEY = 'site-content-seen-version';
 function getSeenVersion() {
   try { return parseInt(localStorage.getItem(SEEN_KEY) || '0', 10) || 0; } catch(e) { return 0; }
